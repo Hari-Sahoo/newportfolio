@@ -1,0 +1,16 @@
+.resume-section {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    animation: fadeInUp 1s;
+  }
+  .btn-custom {
+    border-radius: 8px;
+  }
+  .timeline-dot {
+    color: #8a2be2;
+    font-size: 14px;
+    margin-right: 10px;
+    }

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .detail-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .detail-img {
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .back-btn {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- <div class="container"> -->
+        <div id="content" class="detail-container" style="display: none;">
+            <h1 id="pName" class="text-center"></h1>
+            <p id="pDesc" class="text-center"></p>
+            <img id="pImg" class="detail-img" alt="Project Image">
+            <p><strong>Tags:</strong> <span id="tags"></span></p>
+            <p><strong>Status:</strong> <span id="status"></span></p>
+            <p><strong>Date:</strong> <span id="date"></span></p>
+            <p><strong>Live URL:</strong> <a id="liveurl" href="#" target="_blank"></a></p>
+            <p><strong>GitHub URL:</strong> <a id="githuburl" href="#" target="_blank"></a></p>
+            <button class="btn btn-primary back-btn" onclick="goBack()">Back</button>
+        </div>
+        <div id="loader" class="text-center p-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p>Loading project details...</p>
+        </div>
+    <!-- </div> -->
+
+    <script>
+        async function loadDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+          
+            console.log("Fetching ID:", id); // Debugging log
+          
+            if (!id) {
+              console.error("ID missing in URL");
+              return;
+            }
+          
+            try {
+              const res = await fetch(`http://localhost:5000/projects/${id}`);
+              if (!res.ok) {
+                throw new Error(`Server responded with ${res.status}`);
+              }
+          
+              const project = await res.json();
+              console.log("Project Data Received:", project);
+          
+              // Update the UI
+              document.getElementById('pName').innerText = project.name;
+              document.getElementById('pDesc').innerText = project.description;
+              document.getElementById('pImg').src = `data:image/*;base64,${project.img}`;
+              document.getElementById('tags').innerText = project.tags.join(', ');
+              document.getElementById('status').innerText = project.status;
+              document.getElementById('date').innerText = new Date(project.data).toLocaleDateString();
+              document.getElementById('liveurl').href = project.liveurl;
+              document.getElementById('liveurl').innerText = project.liveurl;
+              document.getElementById('githuburl').href = project.githuburl;
+              document.getElementById('githuburl').innerText = project.githuburl;
+          
+              // Hide loader and show content
+              document.getElementById('loader').style.display = 'none';
+              document.getElementById('content').style.display = 'block';
+            } catch (err) {
+              console.error("Error fetching project details:", err);
+            }
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+        
+        window.onload = loadDetail;
+    </script>
+</body>
+</html>

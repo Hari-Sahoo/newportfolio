@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HS-Hari Sahoo Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/usersidestyle.css">
+  
+  <style>
+    body { padding-top: 5rem; font-family: 'Inter', sans-serif; color: #333; }
+    .text-primary { color: #3a3fff !important; }
+    .skill-badge { background: #f8f9fa; border-radius: 4px; padding: 5px 12px; margin: 4px; font-size: 0.85rem; display: inline-block; border: 1px solid #eee; }
+    .card { border: 1px solid #f0f0f0; transition: transform 0.3s ease; }
+    .card:hover { transform: translateY(-5px); }
+    .profile-img { border-radius: 15px; width: 100%; max-width: 400px; }
+    footer { background: #fcfcfc; border-top: 1px solid #eee; padding: 50px 0; }
+  </style>
+</head>
+<body>
+
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-light bg-white fixed-top nav-transition">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#">HS</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/projectsPage">Projects</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/aboutPage">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="/careersPage">Career</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contentsPage">Content</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contactPage">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="container my-5 animate__animated animate__fadeIn">
+    <div class="row align-items-center">
+      <div class="col-md-5 mb-4 mb-md-0">
+        <img src="/img/IMG20240315174114.jpg" alt="Profile" class="profile-img shadow">
+      </div>
+      <div class="col-md-7">
+        <h2 class="fw-bold text-primary mb-4">About Me</h2>
+        <p>
+          Hi, I’m Prasad Sahoo, a passionate Full-Stack Web Developer who enjoys building modern, responsive, and scalable web applications. I love turning ideas into real-world digital products with clean design and strong functionality.
+I have hands-on experience working with Angular, Node.js, Spring Boot, MongoDB, MySQL, HTML, CSS, JavaScript, and Bootstrap. I’ve built practical projects such as restaurant management systems, booking platforms, admin dashboards, CRUD applications, and portfolio websites, focusing on performance, usability, and clean code.
+Education
+🎓 Master Degree in Full-Stack Web Development
+IT Vedant – Institute of Technology
+Gained in-depth practical knowledge of front-end and back-end development, REST APIs, database management, and real-world project implementation using modern web technologies.
+🎓 Bachelor of Arts (B.A) in Economics
+North Orissa University
+Developed strong analytical, problem-solving, and critical-thinking skills, which help me approach software development with a structured and logical mindset.
+Along with formal education, I continuously improve my skills through self-learning, hands-on projects, and exploring new technologies to stay updated with industry trends.
+Goals & Interests
+My goal is to grow as a skilled full-stack developer, work on impactful projects, and contribute to building meaningful digital solutions.
+
+📌 Skills: Full-Stack Development, Responsive Design, REST APIs, Database Management
+📌 Tech Stack: Angular, Node.js, Spring Boot, MongoDB, MySQL, Bootstrap
+📌 Interests: Web Development, UI/UX Design, Learning New Technologies
+        </p>
+        <p>My journey began with a fascination for both art and technology...</p>
+        <button id="downloadBtn" class="btn btn-outline-dark mt-3"><i class="bi bi-download me-2"></i>Download Resume</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-light py-5 animate__animated animate__fadeInUp">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary">Skills & Technologies</h2>
+        <p class="text-muted">Tools and technologies I've mastered along my journey</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="card h-100 p-4 shadow-sm">
+            <h6 class="fw-bold mb-3">Frontend</h6>
+            <div>
+              <span class="skill-badge">React</span><span class="skill-badge">Vue.js</span>
+              <span class="skill-badge">TypeScript</span><span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">Tailwind CSS</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 p-4 shadow-sm">
+              <h6 class="fw-bold mb-3">Backend</h6>
+              <div>
+                <span class="skill-badge">Node.js</span><span class="skill-badge">Express</span>
+                <span class="skill-badge">MongoDB</span><span class="skill-badge">AWS</span>
+              </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 p-4 shadow-sm">
+              <h6 class="fw-bold mb-3">3D & Animation</h6>
+              <div>
+                <span class="skill-badge">Three.js</span><span class="skill-badge">Blender</span>
+                <span class="skill-badge">GSAP</span>
+              </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 p-4 shadow-sm">
+              <h6 class="fw-bold mb-3">Others</h6>
+              <div>
+                <span class="skill-badge">Git</span><span class="skill-badge">Docker</span>
+                <span class="skill-badge">Figma</span>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary">Education</h2>
+      <p class="text-muted">My academic background and qualifications</p>
+    </div>
+    <div class="ps-md-5 border-start border-2 border-primary ms-md-5" id="experienceContainer">
+      <!-- Experiance content -->
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5 class="footer-logo">HS</h5>
+          <p>Creating innovative web experiences with a blend of development expertise and 3D creativity.</p>
+          <div class="social-links mt-4">
+            <a href="/contact/whatsapp" target="_blank" class="me-4"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="/contact/facebook" target="_blank" class="me-4"><i class="fa-brands fa-facebook"></i></a>
+            <a href="/contact/email" class="me-4"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://github.com/Hari-Sahoo" target="_blank" class="me-4"><i class="fa-brands fa-github"></i></a>
+            <a href="/contact/linkedin" target="_blank" class="me-4"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="/contact/instagram" target="_blank" class="me-4"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a class="nav-link" href="/">Home</a></li>
+            <li><a class="nav-link" href="/aboutPage">About</a></li>
+            <li><a class="nav-link" href="/projectsPage">Projects</a></li>
+            <li><a class="nav-link" href="/contactPage">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Newsletter</h5>
+          <input class="form-control" type="email" placeholder="Your email address">
+          <button class="btn btn-primary mt-2">Subscribe</button>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <p>&copy; 2024 Hari Sahoo. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Simple intersection observer to trigger animations on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.visibility = 'visible';
+          entry.target.classList.add('animate__animated'); 
+          // You can specify specific animations per section here if desired
+        }
+      });
+    });
+  
+    document.querySelectorAll('section').forEach((section) => {
+      observer.observe(section);
+    });
+  </script>
+  <script>
+    const navEl = document.querySelector('#mainNav');
+  
+    window.addEventListener('scroll', () => {
+      // If scrolled more than 50px, add the white background class
+      if (window.scrollY >= 50) {
+        navEl.classList.add('nav-scrolled');
+      } else {
+        navEl.classList.remove('nav-scrolled');
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    async function loadExperience() {
+    try {
+        const response = await fetch("http://localhost:5000/work");
+        const experience = await response.json();
+        let output = "";
+
+        // Date Format karne ke liye helper function
+        const formatDate = (dateString) => {
+            if (!dateString) return "Present";
+            const date = new Date(dateString);
+            // Ise aap "Dec 2025" ya "02/12/2025" mein badal sakte hain
+            return date.toLocaleDateString('en-GB', {
+                month: 'short',
+                year: 'numeric'
+            });
+        };
+
+        experience.forEach((exp) => {
+            // Backend fields ke naam check karein (startDate vs start_date)
+            const displayDate = `${formatDate(exp.startDate)} - ${formatDate(exp.endDate)}`;
+
+            output += `
+            <div class="mb-5 position-relative">
+              <h5 class="fw-bold mb-0">${exp.role}</h5>
+              <p class="text-muted small">${exp.companyName} | ${displayDate}</p>
+              <p>${exp.description}</p>
+            </div>
+          `;
+        });
+
+        const container = document.getElementById("experienceContainer");
+        if (container) {
+            container.innerHTML = output;
+            setTimeout(() => {
+                document.querySelectorAll(".exp-card").forEach(card => {
+                    card.classList.add("visible");
+                });
+            }, 100);
+        }
+    } catch (err) {
+        const container = document.getElementById("experienceContainer");
+        if (container) {
+            container.innerHTML = `<div class="alert alert-danger">❌ Error loading experience: ${err.message}</div>`;
+        }
+    }
+}
+
+window.onload = loadExperience;
+  </script>
+<script>
+async function displaySkills() {
+    const skillsContainer = document.querySelector('.row.g-4'); // Jaha cards show karne hain
+
+    try {
+        // 1. API se data fetch karna
+        const response = await fetch('http://localhost:5000/techskills');
+        const skillGroups = await response.json();
+
+        // 2. Pehle container ko khali karein
+        skillsContainer.innerHTML = '';
+
+        // 3. Data par loop chalana (Categorized data ke liye)
+        skillGroups.forEach(group => {
+            // Har category ke liye ek card column banayein
+            const cardHTML = `
+                <div class="col-md-3">
+                    <div class="card h-100 p-4 shadow-sm border-0">
+                        <h6 class="fw-bold mb-3">${group.categoryName}</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            ${group.skills.map(skill => `
+                                <span class="skill-badge">${skill}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // HTML ko row ke andar add karein
+            skillsContainer.insertAdjacentHTML('beforeend', cardHTML);
+        });
+
+    } catch (error) {
+        console.error("Skills load nahi ho paye:", error);
+        skillsContainer.innerHTML = '<p class="text-danger text-center">Failed to load skills.</p>';
+    }
+}
+displaySkills();
+</script>
+<script>
+const downloadBtn = document.getElementById('downloadBtn');
+downloadBtn.addEventListener('click', () => {
+    const apiEndpoint = 'http://localhost:5000/download-resume';
+        window.location.href = apiEndpoint;
+        console.log("Downloading resume...");
+});
+</script>
+</body>
+</html>
