@@ -6,7 +6,7 @@
 
     const formData = new FormData(this);
     try {
-      const response = await fetch("http://localhost:5000/vlogs", {
+      const response = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/vlogs", {
         method: "POST",
         body: formData
       });
@@ -26,7 +26,7 @@
       }, 3000);
 
       document.querySelectorAll("#sidebarMenu a").forEach(link => link.classList.remove("active"));
-          document.querySelector('#sidebarMenu a[data-target="vlogs"]').classList.add("active");
+          document.querySelector('#sidebarMenu a[data-page="vlogs"]').classList.add("active");
           document.querySelector('#addVlogModal .btn-close').click();
           this.reset();
           loadVlogs();
@@ -42,12 +42,12 @@
 
   async function loadVlogs() {
     try {
-      const response = await fetch("http://localhost:5000/vlogs");
+      const response = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/vlogs");
       const vlogs = await response.json();
       let output = "";
       vlogs.forEach((vlog) => {
         output += `
-        <div class="col-md-6">
+        <div class="col-md-6 col-lg-4">
           <div class="card text-white position-relative overflow-hidden shadow-sm">
             <img src="data:image/*;base64,${vlog.thumbnail}" class="card-img" alt="Vlog Thumbnail">
             <div class="card-img-overlay d-flex flex-column justify-content-end bg-dark bg-opacity-50 backdrop-blur">
@@ -82,7 +82,7 @@
     if (!confirm("Are you sure you want to delete this vlog?")) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/vlogs/${id}`, {
+      const response = await fetch(`https://hari-sahoo.netlify.app/.netlify/functions/server/vlogs/${id}`, {
         method: "DELETE"
       });
       const result = await response.text();

@@ -7,7 +7,7 @@ document.getElementById("workForm").addEventListener("submit", async function(e)
   const formData = new FormData(this);
 
     try {
-        const response = await fetch("http://localhost:5000/addexperience", {
+        const response = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/work", {    //changes to work
             method: "POST",
             body: formData
         });
@@ -49,7 +49,7 @@ document.getElementById("workForm").addEventListener("submit", async function(e)
 
 async function loadExperience() {
     try {
-        const response = await fetch("http://localhost:5000/work");
+        const response = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/work");
         const experience = await response.json();
         let output = "";
 
@@ -113,7 +113,7 @@ window.onload = loadExperience;
 
 function deleteExperience(id) {
     if (confirm("Are you sure you want to delete this experience?")) {
-        fetch(`http://localhost:5000/work/${id}`, {
+        fetch(`https://hari-sahoo.netlify.app/.netlify/functions/server/work/${id}`, {
             method: "DELETE"
         })
         .then(response => {
@@ -135,7 +135,7 @@ function deleteExperience(id) {
 
 async function openEditExperienceModal(id) {
     try {
-        const response = await fetch(`http://localhost:5000/work/${id}`);
+        const response = await fetch(`https://hari-sahoo.netlify.app/.netlify/functions/server/work/${id}`);
         if (!response.ok) {
             throw new Error('Experience not found');
         }

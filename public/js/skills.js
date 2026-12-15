@@ -6,7 +6,7 @@
     // const id = document.getElementById("skillId").value;
     const formData = new FormData(this);
      try {
-      const response = await fetch("http://localhost:5000/addskill", {
+      const response = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/addskill", {
         method: "POST",
         body: formData
       });
@@ -23,7 +23,7 @@
         document.getElementById("skillmessageBox").innerHTML = "";
       }, 3000);
       document.querySelectorAll("#sidebarMenu a").forEach(link => link.classList.remove("active"));
-          document.querySelector('#sidebarMenu a[data-target="skills"]').classList.add("active");
+          document.querySelector('#sidebarMenu a[data-page="skills"]').classList.add("active");
           document.querySelector('#skillModal .btn-close').click();
           this.reset();
           loadSkills();
@@ -41,7 +41,7 @@
 
 async function loadSkills() {
  try {
-  const response = await fetch("http://localhost:5000/skills");
+  const response = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/skills");
   const skillsData = await response.json();
 
   let output = "";
@@ -85,7 +85,7 @@ window.onload = loadSkills;
   // Delete Skill
  function deleteSkill(id) {
     if (confirm("Are you sure you want to delete this skill?")) {
-         fetch(`http://localhost:5000/skills/${id}`, { method: "DELETE" })
+         fetch(`https://hari-sahoo.netlify.app/.netlify/functions/server/skills/${id}`, { method: "DELETE" })
               .then(res => res.text())
               .then(msg => {
                 alert(msg);

@@ -1,0 +1,9 @@
+/adminhome          /login.html      200
+/adminhome.html     /login.html     200
+/login              /login.html     200
+/contact/linkedin   https://www.linkedin.com/in/hari-prasad-sahoo-3462aa24a/      302!
+/contact/facebook   https://facebook.com/your_id
+/contact/instagram  https://instagram.com/your_username
+/contact/whatsapp   https://harifrofile.netlify.app/.netlify/functions/server/contact/whatsapp
+/contact/github     https://github.com/Hari-Sahoo
+/contact/email      https://harifrofile.netlify.app/.netlify/functions/server/contact/email

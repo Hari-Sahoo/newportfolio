@@ -6,7 +6,6 @@
     <title>Login | Hari Sahoo Portfolio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
         body {
@@ -153,7 +152,7 @@
     
                 if (result.success) {
                     alert("Welcome Hari!");
-                    window.location.href = "/admin"; // Dashboard par bhejein
+                    window.location.href = "/adminhome.html"; // Dashboard par bhejein
                 } else {
                     alert(result.message);
                 }
@@ -163,5 +162,60 @@
             }
         });
     </script>
+   
+    <!-- <script>
+        const loginForm = document.querySelector('form');
+
+loginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  // simple check
+  if(email === "hari@gmail.com" && password === "Hari@0103"){
+    
+    localStorage.setItem("isAdminLoggedIn","true");
+    window.location.href = "/adminhome.html";
+
+  } else {
+    alert("Wrong email or password");
+  }
+});
+
+    </script> -->
+
+    <!-- <script>
+        document.addEventListener("DOMContentLoaded", () => {
+        
+          const loginForm = document.querySelector("form");
+        
+          loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+        
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+        
+            // login check
+            if (email === "hari@gmail.com" && password === "Hari@0103") {
+        
+              // save login status
+              localStorage.setItem("isAdminLoggedIn", "true");
+        
+              // redirect to admin
+              window.location.replace("/adminhome.html");
+        
+            } else {
+              alert("Wrong email or password");
+            }
+          });
+        
+        });
+    </script> -->
+        <script>
+            if (localStorage.getItem("isAdminLoggedIn")) {
+              window.location.replace("/adminhome.html");
+            }
+        </script>
 </body>
 </html>

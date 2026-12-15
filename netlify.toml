@@ -1,0 +1,23 @@
+ [build]
+ functions = "functions"
+ publish = "public"
+
+  [[redirects]]
+  from = "/admin"
+  to = "/adminhome.html"
+  status = 200
+
+  [[redirects]]
+  from = "/admin/*"
+  to = "/adminhome.html"
+  status = 200
+
+  [[redirects]]
+  from = "/admindashboard"
+  to = "/adminhome.html"
+  status = 200
+
+  [[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

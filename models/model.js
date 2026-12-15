@@ -2,9 +2,9 @@ const mongoose = require('mongoose');
 
 const imageSchema = new mongoose.Schema({
     name: String,
-    Description: String,
+    description: String,
     tags: [String],
-    data: { type: Date, default: Date.now },
+    date: { type: Date, default: Date.now },
     githuburl: String,
     liveurl: String,
     linkedinurl: String,
@@ -60,15 +60,15 @@ const fileSchema = new mongoose.Schema({
     }
   });
   
-  const Resume = mongoose.model("Resume", fileSchema, "files");
+  const Resume = mongoose.model.Resume || new mongoose.model("Resume", fileSchema, "files");
 
-const Vlog = mongoose.model('Vlog', vlogsSchema);
+const Vlog = mongoose.model.Vlog || new mongoose.model('Vlog', vlogsSchema);
 
-const Content = mongoose.model('Content', contentSchema);
+const Content = mongoose.model.Content || new mongoose.model('Content', contentSchema);
 
-const Experience = mongoose.model('workes', experienceSchema);
+const Experience = mongoose.model.workes || new mongoose.model('workes', experienceSchema);
 
-const Project = mongoose.model('Project', imageSchema);
-const Skill = mongoose.model('Skill', skillSchema);
+const Project = mongoose.model.Project || new mongoose.model('Project', imageSchema);
+const Skill = mongoose.model.Skill || new mongoose.model('Skill', skillSchema);
 
 module.exports = { Project, Skill, Experience, Content, Vlog, Resume };

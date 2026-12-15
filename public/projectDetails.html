@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body{
+  font-family: 'Poppins', sans-serif;
+  background:#f6f8fc;
+}
+
+/* Image */
+.project-img{
+  width:100%;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Card */
+.detail-card{
+  background:#fff;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Tech Badge */
+.tech-badge{
+  background:#eef2ff;
+  color:#4f46e5;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:14px;
+  margin:4px;
+  display:inline-block;
+}
+
+/* Gradient Button */
+.btn-gradient{
+  background:linear-gradient(45deg,#4f46e5,#06b6d4);
+  color:#fff;
+  border:none;
+}
+
+.btn-gradient:hover{
+  opacity:.9;
+  color:#fff;
+}
+/* ===== Fixed Back Button ===== */
+.back-btn{
+  position: fixed;   /* ⭐ main fix */
+  top: 20px;
+  left: 20px;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 50px;
+
+  font-weight: 500;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+
+  transition: all .3s ease;
+}
+
+/* Hover animation */
+.back-btn:hover{
+  transform: translateX(-4px);
+  background:#f1f3f5;
+}
+
+/* Mobile adjust */
+@media(max-width:768px){
+  .back-btn{
+    top:15px;
+    left:15px;
+    padding:8px 14px;
+    font-size:14px;
+  }
+}
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- <div class="container"> -->
+        <div class="container my-5">
+
+            <!-- BACK BUTTON -->
+          <button class="back-btn" onclick="goBack()">
+              <i class="bi bi-arrow-left"></i>
+              <span>Back</span>
+          </button>
+      
+        <!-- ================= TOP SECTION ================= -->
+        <div class="row g-4 align-items-center">
+      
+          <!-- Image -->
+          <div class="col-lg-6">
+            <img id="pImg" class="project-img">
+          </div>
+      
+          <!-- Project Info -->
+          <div class="col-lg-6">
+            <div class="detail-card">
+      
+              <h2 id="pName" class="fw-bold"></h2>
+              <h6 id="projectSubtitle" class="text-muted mb-3"></h6>
+      
+              <!-- Tech Stack -->
+              <div id="tags" class="mb-3"></div>
+              <div id="status" class="mb-2"></div>
+              <div id="date" class="mb-4 text-muted"></div>
+      
+              <a id="liveurl" target="_blank" class="btn btn-gradient me-2">
+                <i class="bi bi-globe"></i> Live Demo
+              </a>
+      
+              <a id="githuburl" target="_blank" class="btn btn-dark">
+                <i class="bi bi-github"></i> GitHub
+              </a>
+      
+            </div>
+          </div>
+        </div>
+      
+      
+        <!-- ================= DESCRIPTION ================= -->
+        <div class="row mt-4">
+          <div class="col-12">
+            <div class="detail-card">
+      
+              <h4 class="fw-bold mb-3">Project Description</h4>
+              <p id="pDesc"></p>
+      
+            </div>
+          </div>
+        </div>
+      
+      
+        <!-- ================= PDF SECTION ================= -->
+        <div class="row mt-4" id="pdfSection">
+          <div class="col-12">
+            <div class="detail-card">
+      
+              <h4 class="fw-bold mb-3">Project Document</h4>
+      
+              <iframe id="pdfViewer"
+                width="100%"
+                height="500"
+                style="border-radius:10px;">
+              </iframe>
+      
+              <a id="pdfDownload" class="btn btn-primary mt-3" download>
+                Download PDF
+              </a>
+      
+            </div>
+          </div>
+        </div>
+      
+      </div>
+    <!-- </div> -->
+
+    <script>
+        async function loadDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+          
+            console.log("Fetching ID:", id); // Debugging log
+          
+            if (!id) {
+              console.error("ID missing in URL");
+              return;
+            }
+          
+            try {
+              const res = await fetch(`https://hari-sahoo.netlify.app/.netlify/functions/server/projects/${id}`);
+              if (!res.ok) {
+                throw new Error(`Server responded with ${res.status}`);
+              }
+          
+              const project = await res.json();
+              console.log("Project Data Received:", project);
+          
+              // Update the UI
+              document.getElementById('pName').innerText = project.name;
+              document.getElementById('pDesc').innerText = project.description;
+              document.getElementById('pImg').src = `data:image/*;base64,${project.img}`;
+              document.getElementById('tags').innerText = project.tags.join(', ');
+              document.getElementById('status').innerText = project.status;
+              document.getElementById('date').innerText = new Date(project.data).toLocaleDateString();
+              document.getElementById('liveurl').href = project.liveurl;
+              // document.getElementById('liveurl').innerText = project.liveurl;
+              document.getElementById('githuburl').href = project.githuburl;
+              // document.getElementById('githuburl').innerText = project.githuburl;
+
+              if (project.pdf) {
+                    document.getElementById("pdfSection").style.display = "block";
+
+                    document.getElementById("pdfViewer").src =
+                      `data:application/pdf;base64,${project.pdf}`;
+
+                    document.getElementById("pdfDownload").href =
+                      `data:application/pdf;base64,${project.pdf}`;
+                  } else {
+                    document.getElementById("pdfSection").style.display = "none";
+                  }
+          
+              // Hide loader and show content
+              document.getElementById('loader').style.display = 'none';
+              document.getElementById('content').style.display = 'block';
+            } catch (err) {
+              console.error("Error fetching project details:", err);
+            }
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+        
+        window.onload = loadDetail;
+    </script>
+</body>
+</html>

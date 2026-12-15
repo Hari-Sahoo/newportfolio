@@ -7,7 +7,7 @@ document.getElementById("uploadForm").addEventListener("submit", async function(
   const form = e.target; // 'this' ki jagah form variable use karna zyada safe hai
 
   try {
-      const res = await fetch("http://localhost:5000/upload-file", {
+      const res = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/upload-file", {
           method: "POST",
           body: formData
       });
@@ -56,7 +56,7 @@ function loadResume() {
     if (!viewer) return;
   
     // Cache busting ke liye timestamp add karein
-    fetch(`http://localhost:5000/resume?t=${new Date().getTime()}`)
+    fetch(`https://hari-sahoo.netlify.app/.netlify/functions/server/resume?t=${new Date().getTime()}`)
       .then(res => {
         if (!res.ok) throw new Error("Resume not found");
         return res.blob();
@@ -86,7 +86,7 @@ function loadResume() {
   async function deleteResume() {
     if (!confirm("Are you sure you want to delete the resume?")) return;
   
-    const res = await fetch("http://localhost:5000/resume", {
+    const res = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/resume", {
       method: "DELETE"
     });
   

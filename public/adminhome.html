@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/adminstyle.css">
+    <link rel="stylesheet" href="/css/resume.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+/* Overlay hidden */
+#overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  z-index:1040;
+}
+
+/* Show overlay */
+#overlay.show{
+  display:block;
+}
+
+/* Mobile sidebar */
+@media(max-width:768px){
+
+  #sidebar{
+    transform:translateX(-100%);
+    transition:0.3s;
+  }
+
+  #sidebar.active{
+    transform:translateX(0);
+  }
+}
+.roboto-font {
+  font-family: "Times New Roman", Times, serif;
+}
+.admin-profile img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+}
+    </style>
+</head>
+<body>
+
+    <!-- <div> -->
+
+        <div id="overlay" onclick="toggleSidebar()"></div>
+        <div id="sidebar" >
+              <div class="p-4 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">
+                    <i class="bi bi-person-circle me-2"></i> Portfolio Admin
+                </h5>
+              </div>
+            
+            <nav class="nav flex-column mt-2" id="sidebarMenu">
+                <a href="#" class="nav-link active" data-page="dashboard"><i class="bi bi-grid-fill me-3"></i> Dashboard</a>
+                <a href="#" class="nav-link" data-page="profile"><i class="bi bi-person me-3"></i> Profile</a>
+                <a href="#" class="nav-link" data-page="resume"><i class="bi bi-file-earmark-text me-3"></i> Resume</a>
+                <a href="#" class="nav-link" data-page="projects"><i class="bi bi-code-slash me-3"></i> Projects</a>
+                <a href="#" class="nav-link" data-page="skills"><i class="bi bi-award me-3"></i> Skills</a>
+                <a href="#" class="nav-link" data-page="experiance"><i class="bi bi-briefcase me-3"></i> Experience</a>
+                <a href="#" class="nav-link" data-page="content"><i class="bi bi-journal-text me-3"></i> Content</a>
+                <a href="#" class="nav-link" data-page="vlogs"><i class="bi bi-camera-video me-3"></i> Vlogs</a>
+                <a href="#" class="nav-link" data-page="timeline"><i class="bi bi-clock-history me-3"></i> Timeline</a>
+                <a href="#" class="nav-link" data-page="settings"><i class="bi bi-gear me-3"></i> Settings</a>
+            </nav>
+        </div>
+
+        <main class="main-content">
+
+          <div class="mobile-header justify-content-between align-items-center rounded-3 shadow-sm mb-4">
+            <h5 class="mb-0 roboto-font">HP ADMIN SITE</h5>
+            <button class="btn btn-outline-dark border-0" onclick="toggleSidebar()">
+                <i class="bi bi-list fs-3"></i>
+            </button>
+          </div>
+
+            <!-- Dashboard section -->
+            <div class="content-section" id="dashboard">
+
+              <!-- Dashboard Header -->
+              <div class="mb-5">
+                  <h2 class="fw-bold">Dashboard</h2>
+                  <p class="text-secondary">
+                      Welcome back! Here's what's happening with your portfolio.
+                  </p>
+              </div>
+          
+              <!-- Stat Cards -->
+              <div class="row g-4 mb-5">         
+                  <div class="col-md-6 col-xl-3">
+                      <div class="stat-card d-flex justify-content-between align-items-center">
+                          <div>
+                              <p class="text-secondary small mb-1">Total Projects</p>
+                              <h3 class="fw-bold mb-1" id="totalProjects"></h3>
+                              <span class="text-success small" id="projectTime"></span>
+                          </div>
+                          <div class="icon-box" style="background:#a855f7;">
+                              <i class="bi bi-code"></i>
+                          </div>
+                      </div>
+                  </div>          
+                  <div class="col-md-6 col-xl-3">
+                      <div class="stat-card d-flex justify-content-between align-items-center">
+                          <div>
+                              <p class="text-secondary small mb-1">Content Pieces</p>
+                              <h3 class="fw-bold mb-1" id="totalContent"></h3>
+                              <span class="text-success small" id="contentTime"></span>
+                          </div>
+                          <div class="icon-box" style="background:#3b82f6;">
+                              <i class="bi bi-file-earmark-text"></i>
+                          </div>
+                      </div>
+                  </div>          
+                  <div class="col-md-6 col-xl-3">
+                      <div class="stat-card d-flex justify-content-between align-items-center">
+                          <div>
+                              <p class="text-secondary small mb-1">Video Content</p>
+                              <h3 class="fw-bold mb-1" id="totalVlogs"></h3>
+                              <span class="text-success small" id="vlogTime"></span>
+                          </div>
+                          <div class="icon-box" style="background:#22c55e;">
+                              <i class="bi bi-camera-video"></i>
+                          </div>
+                      </div>
+                  </div>         
+                  <div class="col-md-6 col-xl-3">
+                      <div class="stat-card d-flex justify-content-between align-items-center">
+                          <div>
+                              <p class="text-secondary small mb-1">Skills Listed</p>
+                              <h3 class="fw-bold mb-1" id="totalSkills"></h3>
+                              <span class="text-success small" id="skillTime"></span>
+                          </div>
+                          <div class="icon-box" style="background:#f97316;">
+                              <i class="bi bi-bookmark-star"></i>
+                          </div>
+                      </div>
+                  </div>         
+              </div>         
+              <!-- Bottom Section -->
+              <div class="row g-4">          
+                  <!-- Recent Activity -->
+                  <div class="col-lg-8">
+                      <div class="stat-card h-100">
+                          <div class="d-flex justify-content-between align-items-center mb-4">
+                              <h5 class="fw-bold">Recent Activity</h5>
+                              <a href="#" class="text-primary text-decoration-none small">View all</a>
+                          </div>          
+                          <div id="recentTimeline"></div>
+                      </div>
+                  </div>          
+                  <!-- Quick Actions -->
+                  <div class="col-lg-4">
+                      <div class="stat-card h-100">
+                          <h5 class="fw-bold mb-4">Quick Actions</h5>          
+                          <div class="d-grid gap-3">
+                              <button class="btn btn-gradient rounded-3 shadow-sm">
+                                  Add New Project
+                              </button>         
+                              <button class="btn btn-light bg-white border rounded-3 py-2 text-secondary">
+                                  Upload Content
+                              </button>          
+                              <button class="btn btn-light bg-white border rounded-3 py-2 text-secondary">
+                                  Update Skills
+                              </button>          
+                              <button class="btn btn-light bg-white border rounded-3 py-2 text-secondary">
+                                  Export Resume
+                              </button>
+                          </div>
+                      </div>
+                  </div>         
+              </div>          
+            </div>
+
+            <!-- Profile section -->
+            <div class="content-section d-none" id="profile">
+                <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">    
+                  <!-- Left Side -->
+                  <h2 class="fw-bold mb-0">Profile</h2>         
+                  <!-- Right Side Button -->
+                  <button class="btn btn-gradient">
+                    <i class="fa fa-pen me-2"></i>Edit Profile
+                  </button>          
+                </div>          
+                  <p>Edit your personal information here.</p>             
+                  <!-- Profile Info -->
+                  <div class="card p-3 mb-4">
+                    <div class="d-flex align-items-center profile-header">
+                      <img src="/img/IMG20240315174114.jpg" alt="Profile" class="profile-img me-3">
+                      <div>
+                        <h5 class="mb-0">Hari Prasad Sahoo</h5>
+                        <small class="text-muted">Full Stack Web Developer</small>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <!-- Contact Information -->
+                  <div class="card p-3 mb-4">
+                    <h5>Contact Information</h5>
+                    <div class="row mt-3">
+                      <div class="col-md-6 mb-3">
+                        <small class="text-muted d-block">Email</small>
+                        <span><i class="fa fa-envelope me-2"></i> sahoohari222@gmail.com</span>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <small class="text-muted d-block">Phone</small>
+                        <span><i class="fa fa-phone me-2">+91 9348933134</i></span>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <small class="text-muted d-block">Location</small>
+                        <span><i class="fa fa-map-marker-alt me-2"></i>Ghansoli,Navi Mumbai, Maharashtra 400710</span>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <small class="text-muted d-block">Website</small>
+                        <a href="https://harisahoo.netlify.app" target="_blank"><i class="fa fa-globe me-2"></i>https://harisahoo.netlify.app</a>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <!-- Social Links -->
+                  <div class="card p-3 mb-4">
+                    <h5>Social Links</h5>
+                    <div class="row mt-3">
+                      <div class="col-md-6 mb-3">
+                        <small class="text-muted d-block">GitHub</small>
+                        <a href="https://github.com/Hari-Sahoo" target="_blank"><i class="fab fa-github me-2"></i>https://github.com/Hari-Sahoo</a>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <small class="text-muted d-block">LinkedIn</small>
+                        <a href="https://www.linkedin.com/in/hari-prasad-sahoo-3462aa24a/" target="_blank"><i class="fab fa-linkedin me-2"></i>https://www.linkedin.com/in/hari-prasad-sahoo</a>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <!-- Bio -->
+                  <div class="card p-3 mb-4">
+                    <h5>Bio</h5>
+                    <p class="mt-2">
+                      I am a passionate Full Stack Web Developer with a strong interest in creating modern, 
+                      responsive, and user-friendly web applications. I completed my Master Diploma in 
+                      Full Stack Web Development from IT Vedant, where I gained practical experience in technologies 
+                      like HTML, CSS, Bootstrap, JavaScript, Angular, Node.js, and MongoDB. I also hold a Bachelor’s degree 
+                      in Economics from North Orissa University, which enhanced my analytical and problem-solving abilities. 
+                      I enjoy turning ideas into real-world digital solutions through clean and efficient code. 
+                      I have built several projects including portfolio websites, admin dashboards, and booking systems. 
+                      I am continuously learning new technologies to improve my skills and stay updated with industry trends. 
+                      My goal is to grow as a developer while building impactful and innovative web applications.
+                    </p>
+                  </div>
+
+            </div> 
+
+            <!--Resume section  -->
+            <div class="content-section d-none" id="resume">
+              <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">    
+                <h2 class="fw-bold">Resume</h2>
+                <button class="btn btn-gradient" data-bs-toggle="modal" data-bs-target="#experienceModal"><i class="fa fa-plus"></i> Add Resume</button>
+              </div>
+              <p>Edit your resume</p>
+                <div id="messageBox" class="mt-3"></div>
+                <!-- Resume content goes here -->
+
+                <div class="container py-4">
+                <div id="resumeViewer" style="height:500px; border:1px solid #ccc;"></div>
+                </div>
+                
+                <!-- Modal for Add Experience -->
+                <div class="modal fade" id="experienceModal" tabindex="-1" aria-labelledby="experienceModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content animate__animated animate__zoomIn">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="experienceModalLabel">Add Resume</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form enctype="multipart/form-data" id="uploadForm" id="workForm">
+                        <div class="mb-3">
+                            <label class="form-label">Resume Name</label>
+                            <input type="file" class="form-control" id="resume" name="file" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Add</button>
+                        </form>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div> 
+
+             <!-- PROJECTS SECTION -->
+            <div class="content-section d-none" id="projects">
+              <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+                <h2 class="fw-bold">Projects</h2>
+                <button class="btn btn-gradient mb-3" data-bs-toggle="modal" data-bs-target="#projectModal">Add Project</button>
+              </div>
+                <!-- <div class="stat-card">Project list will appear here.</div> -->
+                <div id="projectmessageBox" class="mt-3"></div>
+                <div class="container py-4">      
+                    <div class="row" id="projectsList">
+                      <!-- Project cards will appear here -->
+                    </div>                   
+                </div>
+                <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModal" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content animate__animated animate__zoomIn">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="projectModalLabel">Add Project</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form  enctype="multipart/form-data" id="projectForm">
+                              <input type="hidden" id="editIndex" name="editIndex">                
+                              <div class="mb-3">
+                                <label for="title" class="form-label">Project Title</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                              </div>               
+                              <div class="mb-3">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                              </div>                
+                              <div class="mb-3">
+                                <label for="tags" class="form-label">Tags (comma separated)</label>
+                                <input type="text" class="form-control" id="tags" name="tags" placeholder="React, Node.js, PostgreSQL">
+                              </div>                
+                              <div class="mb-3">
+                                <label for="date" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="date" name="date" required>
+                              </div>                
+                              <div class="mb-3">
+                                <label for="image" class="form-label">Live URL</label>
+                                <input type="text" class="form-control" id="liveurl" name="liveurl" placeholder="https://example.com/image.jpg">
+                              </div>                
+                              <div class="mb-3">
+                                <label for="github" class="form-label">GitHub URL</label>
+                                <input type="url" class="form-control" id="githuburl" name="githuburl" placeholder="https://github.com/username/repo">
+                              </div>                
+                              <div class="mb-3">
+                                <label for="linkedin" class="form-label">LinkedIn URL</label>
+                                <input type="url" class="form-control" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/username">
+                              </div>                
+                              <div class="mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status" name="status" required>
+                                  <option value="Completed">Completed</option>
+                                  <option value="In Progress">In Progress</option>
+                                </select>
+                              </div>
+                              <div class="mb-3">
+                              <input type="file" id="image" name="image" accept="image/*" required> 
+                              <input type="hidden" id="projectId" name="projectId">
+                            </div>               
+                              <button type="submit" class="btn btn-success w-100">Save Project</button>
+                            </form>               
+                          </div>
+                      </div>
+                    </div>  
+                  </div>
+
+                  <!-- Edit Project Form -->
+                  <div class="modal fade" id="editprojectModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content animate__animated animate__zoomIn">
+                            <div class="modal-header bg-dark text-white">
+                                <h5 class="modal-title">Edit Project</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="editprojectForm" enctype="multipart/form-data">
+                                    <input type="hidden" id="edit_projectId" name="projectId">
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-bold">Project Title</label>
+                                            <input type="text" class="form-control" id="edit_name" name="name" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-bold">Completion Date</label>
+                                            <input type="date" class="form-control" id="edit_date" name="date" required>
+                                        </div>
+                                    </div>
+                
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Description</label>
+                                        <textarea class="form-control" id="edit_description" name="description" rows="3" required></textarea>
+                                    </div>
+                
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Tags</label>
+                                        <input type="text" class="form-control" id="edit_tags" name="tags">
+                                    </div>
+                
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-bold">Live Demo URL</label>
+                                            <input type="url" class="form-control" id="edit_liveurl" name="liveurl">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-bold">GitHub Repo URL</label>
+                                            <input type="url" class="form-control" id="edit_githuburl" name="githuburl">
+                                        </div>
+                                    </div>
+                
+                                    <div class="row align-items-end">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-bold">Status</label>
+                                            <select class="form-select" id="edit_status" name="status" required>
+                                                <option value="Completed">Completed ✅</option>
+                                                <option value="In Progress">In Progress 🏗️</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-bold">Project Image</label>
+                                            <input type="file" class="form-control" name="image" accept="image/*">
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <button type="submit" class="btn btn-success w-100 py-2">Update Project</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Edit Project Form -->
+            </div>
+        
+            <!-- SKILLS SECTION -->
+            <div class="content-section d-none" id="skills">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <h2 class="fw-bold">Skills</h2>
+                <button class="btn btn-gradient mb-3" data-bs-toggle="modal" data-bs-target="#skillModal"><i class="fa fa-plus"></i> Add Skill</button>
+              </div>
+                <div id="skillmessageBox" class="mt-3"></div>    
+                    <div id="skillsContainer">Manage skills here.</div> 
+                <div class="modal fade" id="skillModal" tabindex="-1">
+                    <div class="modal-dialog">
+                      <div class="modal-content animate__animated animate__zoomIn">
+                        <div class="modal-header">
+                          <h5 class="modal-title">Add Skill</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                          <form id="skillForm" action="/addskill" method="POST"  enctype="multipart/form-data">
+                            <div class="mb-3">
+                              <label class="form-label">Select Category</label>
+                              <select id="skillCategory" class="form-select" name="skillCategory" required>
+                                <option value="frontend">Frontend</option>
+                                <option value="backend">Backend</option>
+                                <option value="database">Database</option>
+                                <option value="devops">DevOps</option>
+                                <option value="languages">Languages</option>
+                                <option value="tools">Tools</option>
+                                <option value="others">Others</option>
+                              </select>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Skill Name</label>
+                              <input type="text" class="form-control" id="skillName" name="skillName" required>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Years of Experience</label>
+                              <input type="number" class="form-control" id="skillYears" name="skillYears" min="0" required>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Proficiency (%)</label>
+                              <input type="number" class="form-control" id="skillLevel" name="skillLevel" min="0" max="100" required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Add Skill</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+            
+            </div>
+
+            <!-- Experiance section -->
+            <div class="content-section d-none" id="experiance">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <h2 class="fw-bold">Experiance</h2>
+                <button class="btn btn-gradient mb-3" data-bs-toggle="modal" data-bs-target="#addExperienceModal">Add Experience</button>
+              </div>
+                <div id="workmessageBox" class="mt-3"></div>
+                <div id="experienceContainer">
+                  Manage skills here.
+                </div>
+                <div class="modal fade" id="addExperienceModal" tabindex="-1">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title">Add Experience</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                          <form id="workForm" action="/work" method="POST" enctype="multipart/form-data">
+                            <div class="mb-3">
+                              <label class="form-label">Job Title</label>
+                              <input type="text" class="form-control" id="role" name="role" placeholder="Enter job title">
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Company</label>
+                              <input type="text" class="form-control" id="companyName" name="companyName" placeholder="Enter company">
+                            </div>
+                            <div class="mb-3 row">
+                              <div class="col-md-6">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="startDate" name="startDate" placeholder="Start Date">
+                              </div>
+                            
+                              <div class="col-md-6">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="endDate" name="endDate" placeholder="End Date">
+                              </div>
+                            </div>                
+                            <div class="mb-3">
+                              <label class="form-label">Description</label>
+                              <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                              <input type="hidden" id="expId" name="expId">
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Save</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>  
+                  
+            </div>
+
+            <!-- Content section -->
+            <div class="content-section d-none" id="content">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <!-- Left Side -->
+                <h2 class="fw-bold mb-0">Content</h2>          
+                <!-- Right Side -->
+                <button class="btn btn-gradient" data-bs-toggle="modal"data-bs-target="#createContentModal">Add Experience</button>      
+              </div>
+                <div class="mb-4">Manage Content here.</div>
+                <div id="contentmessageBox" class="mt-3"></div>
+                <div class="row g-4" id="contentContainer">
+                    <!-- Content cards will be dynamically added here -->
+                </div>
+                <div class="modal fade" id="createContentModal" tabindex="-1" aria-labelledby="createContentLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <form id="contentForm">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="createContentLabel">Create New Content</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                          </div>
+                          <div class="modal-body">
+                            <div class="mb-3">
+                              <label class="form-label">Title</label>
+                              <input type="text" class="form-control" id="contentName" name="contentName" placeholder="Enter content title" required>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Category</label>
+                              <select class="form-select" required>
+                                <option value="blog post">Blog Post</option>
+                                <option value="story">Story</option>
+                                <option value="rutorial">Tutorial</option>
+                                <option value="caseStudy">Case Study</option>
+                              </select>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Upload Image</label>
+                              <input type="file" class="form-control" accept="image/*" name="image" required>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Content</label>
+                              <textarea class="form-control" rows="4" placeholder="Write your content here..." id="contentData" name="contentData" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Status</label>
+                              <select class="form-select" id="status" name="status" required>
+                                <option value="draft">Draft</option>
+                                <option value="published">Published</option>
+                                <option value="scheduled">Scheduled</option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Content</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>                     
+            </div>
+
+            <!-- Vlogs section -->
+            <div class="content-section d-none" id="vlogs">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <h2 class="fw-bold">Vlogs</h2>
+                <button class="btn btn-gradient mb-3" data-bs-toggle="modal" data-bs-target="#addVlogModal">Add Vlog</button>                
+              </div>
+                <div id="vlogmessageBox" class="mt-3"></div>
+                <div class="row g-4" id="vlogsContainer">Manage Vlogs here.</div>
+                <div class="modal fade" id="addVlogModal" tabindex="-1" aria-labelledby="addVlogModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="addVlogModalLabel">Create New Vlog</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                          <form id="vlogForm">
+                            <div class="mb-3">
+                              <label class="form-label">Vlog Title</label>
+                              <input type="text" class="form-control" id="vlogName" name="vlogName" required>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Description</label>
+                              <textarea class="form-control" rows="3" id="description" name="description" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Thumbnail Image</label>
+                              <input type="file" class="form-control" id="thumbnail" name="thumbnail" accept="/*" required>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Tags</label>
+                              <input type="text" class="form-control" id="tags" name="tags" placeholder="#coding #tutorial">
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label">Status</label>
+                              <select class="form-select" id="status" name="status" required>
+                                <option value="published">Published</option>
+                                <option value="draft">Draft</option>
+                              </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Create</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+            </div>
+
+            <!-- Timeline section -->
+            <div class="content-section mt-5 d-none" id="timeline">
+              <h2 class="fw-bold text-center mb-5">My Journey</h2>         
+              <div class="container">
+                  <div class="row g-4">         
+                      <!-- LEFT SIDE : Career Timeline -->
+                      <div class="col-lg-8">
+                          <h4 class="mb-4 fw-bold">Career Timeline</h4>          
+                          <div class="timeline" id="careertimeline">          
+                              <!-- Timeline Card -->         
+                          </div>
+                      </div>          
+                      <!-- RIGHT SIDE : Latest Activity -->
+                      <div class="col-lg-4">
+                          <h4 class="mb-4 fw-bold">Latest Activity</h4>         
+                          <div class="card shadow-sm border-0">
+                              <div class="card-body" id="timelineList">         
+                                  <!-- Latest Activity content -->
+                              </div>
+                          </div>          
+                      </div>         
+                  </div>
+              </div>
+            </div>
+
+            <!-- Setting section -->
+            <div class="content-section mt-5 d-none" id="settings">
+              <div class="d-flex justify-content-between align-items-center mb-4">            
+                <div>
+                  <h2 class="fw-bold">Settings</h2>
+                  <p class="text-muted mb-0">
+                    Manage your application preferences and account settings
+                  </p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <button class="btn btn-primary">
+                    <i class="bi bi-save"></i> Save Changes
+                  </button>
+                  <a class="btn btn-outline-danger" href="#" onclick="logout()">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                  </a>
+                </div>
+              </div>
+              <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title mb-3">
+                    <i class="bi bi-bell me-2"></i> Notifications
+                  </h5>
+                  <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                    <div>
+                      <div class="fw-semibold">Email Notifications</div>
+                      <small class="text-muted">Receive email updates about your portfolio</small>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" checked>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                    <div>
+                      <div class="fw-semibold">Push Notifications</div>
+                      <small class="text-muted">Get notified about important updates</small>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox">
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center pt-3">
+                    <div>
+                      <div class="fw-semibold">Weekly Reports</div>
+                      <small class="text-muted">Receive weekly analytics reports</small>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" checked>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title mb-3">
+                    <i class="bi bi-shield-lock me-2"></i> Privacy & Security
+                  </h5>
+                  <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                    <div>
+                      <div class="fw-semibold">Public Profile</div>
+                      <small class="text-muted">Make your profile visible to everyone</small>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" checked>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                    <div>
+                      <div class="fw-semibold">Show Email</div>
+                      <small class="text-muted">Display email address on public profile</small>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox">
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center pt-3">
+                    <div>
+                      <div class="fw-semibold">Show Phone</div>
+                      <small class="text-muted">Display phone number on public profile</small>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title mb-3">
+                    <i class="bi bi-palette me-2"></i> Appearance
+                  </h5>
+                  <label class="form-label fw-semibold">Color Scheme</label>
+                  <div class="d-flex gap-3">
+                    <div class="bg-primary rounded-circle" style="width:35px;height:35px;"></div>
+                    <div class="bg-info rounded-circle" style="width:35px;height:35px;"></div>
+                    <div class="bg-success rounded-circle" style="width:35px;height:35px;"></div>
+                    <div class="bg-warning rounded-circle" style="width:35px;height:35px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+        </main>
+
+    <!-- </div> -->
+
+<script src="/js/login.js"></script>
+<script src="/js/dashboard.js"></script>
+<script src="/js/content.js"></script>
+<script src="/js/project.js"></script>
+<script src="/js/resume.js"></script>
+<script src="/js/skills.js"></script>
+<script src="/js/timeline.js"></script>
+<script src="/js/vlogs.js"></script>
+<script src="/js/experiance.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+
+const navLinks = document.querySelectorAll("#sidebar .nav-link");
+const pages = document.querySelectorAll(".content-section");
+
+navLinks.forEach(link => {
+
+    link.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        // Active menu
+        navLinks.forEach(l => l.classList.remove("active"));
+        this.classList.add("active");
+
+        // Hide all pages
+        pages.forEach(page => page.classList.add("d-none"));
+
+        // Show selected page
+        const targetPage = this.getAttribute("data-page");
+
+        if (targetPage) {
+            const page = document.getElementById(targetPage);
+            if (page) page.classList.remove("d-none");
+        }
+
+        /* =========================
+           LOAD PAGE DATA HERE
+        ========================== */
+
+        if (targetPage === "projects") {
+            loadProjects();
+        } 
+        else if (targetPage === "experience") {
+            // experience();
+        } 
+        else if (targetPage === "content") {
+            loadContent();
+        } 
+        else if (targetPage === "vlogs") {
+            loadVlogs();
+        } 
+        else if (targetPage === "timeline") {
+            loadTimeline();
+            loadCareer();
+        } 
+        else if (targetPage === "resume") {
+            loadResume();
+        } 
+        else if (targetPage === "dashboard") {
+          loadDashboardStats();
+        } 
+        else if (targetPage === "skills") {
+            loadSkills();
+        }
+
+        // Mobile sidebar close
+        if (window.innerWidth < 768) {
+            sidebar.classList.remove("active");
+            overlay.classList.remove("active");
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+});
+
+function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    sidebar.classList.toggle("active");
+    overlay.classList.toggle("active");
+}
+</script>
+<script>
+  function logout(){
+    localStorage.removeItem("isAdminLoggedIn");
+    window.location.replace("/login.html");
+  }
+  </script>
+  <!-- <script>
+    async function logoutAdmin() {
+        try {
+    
+            const response = await fetch("/api/admin/logout", {
+                method: "POST",
+                credentials: "include" // important for session cookies
+            });
+    
+            const data = await response.json();
+    
+            if (data.success) {
+                alert("Logout successful");
+                window.location.href = "/login.html";
+            }
+    
+        } catch (error) {
+            console.error("Logout error:", error);
+        }
+    }
+  </script> -->
+</body>
+</html>

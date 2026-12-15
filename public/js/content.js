@@ -4,7 +4,7 @@
         e.preventDefault();
         const formData = new FormData(this);
         try {
-            const response = await fetch("http://localhost:5000/updatecontent", {
+            const response = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/updatecontent", {
                 method: 'POST',
                 body: formData
             });
@@ -23,7 +23,7 @@
             }, 3000);
             // ✅ Activate Content link in sidebar
             document.querySelectorAll("#sidebarMenu a").forEach(link => link.classList.remove("active"));
-            document.querySelector('#sidebarMenu a[data-target="content"]').classList.add("active");
+            document.querySelector('#sidebarMenu a[data-page="content"]').classList.add("active");
             document.querySelector('#createContentModal .btn-close').click();
             this.reset();
             loadContent();
@@ -41,7 +41,7 @@
 
 async function loadContent() {
     try {
-        const response = await fetch("http://localhost:5000/content");
+        const response = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/content");
         const contents = await response.json();
         let output = "";
         contents.forEach(content => {
@@ -93,7 +93,7 @@ window.onload = loadContent;
 async function deleteContent(id) {
     if (!confirm("Are you sure you want to delete this content?")) return;
     try {
-        const response = await fetch(`http://localhost:5000/content/${id}`, {
+        const response = await fetch(`https://hari-sahoo.netlify.app/.netlify/functions/server/content/${id}`, {
             method: 'DELETE'
         });
         const result = await response.text();
@@ -119,7 +119,7 @@ async function deleteContent(id) {
 // Category filter for content
 
 async function loadStatusCount() {
-    const res = await fetch("http://localhost:5000/content/status-count");
+    const res = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/content/status-count");
     const data = await res.json();
   
     document.getElementById("allBtn").innerHTML =

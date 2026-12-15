@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Content Details</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<!-- Animation -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+
+/* Background */
+body{
+  background:#f5f7fb;
+}
+
+/* Hero Image */
+.hero-img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+/* Card Style */
+.content-card{
+  background:#fff;
+  border-radius:15px;
+  padding:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Tags */
+.tag{
+  background:#e9f2ff;
+  padding:6px 14px;
+  border-radius:30px;
+  margin:4px;
+  display:inline-block;
+  font-size:14px;
+}
+
+/* Back Button Fixed */
+.back-btn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  z-index:9999;
+  border-radius:50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACK BUTTON -->
+<button class="btn btn-light shadow back-btn" onclick="goBack()">
+  <i class="bi bi-arrow-left"></i> Back
+</button>
+
+<!-- CONTENT -->
+<div id="content" class="container py-5" style="display:none;">
+
+  <!-- HERO IMAGE -->
+  <img id="cImg"
+       class="hero-img mb-4 animate__animated animate__fadeIn">
+
+  <div class="content-card animate__animated animate__fadeInUp">
+
+    <h2 id="cTitle" class="fw-bold mb-3"></h2>
+
+    <p class="text-muted mb-2">
+      <i class="bi bi-calendar"></i>
+      <span id="cDate"></span>
+    </p>
+
+    <!-- TAGS -->
+    <div id="cTags" class="mb-4"></div>
+
+    <hr>
+
+    <!-- DESCRIPTION -->
+    <p id="cDesc" class="fs-5 lh-lg"></p>
+
+    <!-- PDF SECTION -->
+    <div id="pdfSection" class="mt-5" style="display:none;">
+      <h4 class="mb-3">📄 Attached Resource</h4>
+
+      <iframe id="pdfViewer"
+              width="100%"
+              height="500"
+              class="border rounded"></iframe>
+
+      <a id="pdfDownload"
+         class="btn btn-primary mt-3"
+         download>
+         Download PDF
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+/* ================= BACK BUTTON ================= */
+
+function goBack(){
+  if(history.length > 1){
+    history.back();
+  }else{
+    window.location.href="index.html#content";
+  }
+}
+
+
+/* ================= LOAD CONTENT ================= */
+
+async function loadContentDetail(){
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  if(!id){
+    document.getElementById("loader").innerHTML="Content not found";
+    return;
+  }
+
+  try{
+
+    const res = await fetch(
+      `https://hari-sahoo.netlify.app/.netlify/functions/server/content/${id}`
+    );
+
+    const content = await res.json();
+
+    /* TITLE */
+    document.getElementById("cTitle").innerText =
+      content.contentName || "Untitled";
+
+    /* DESCRIPTION */
+    document.getElementById("cDesc").innerText =
+      content.contentData || "";
+
+    /* IMAGE */
+    if(content.img){
+      document.getElementById("cImg").src =
+        `data:image/jpeg;base64,${content.img}`;
+    }
+
+    /* DATE */
+    document.getElementById("cDate").innerText =
+      content.date
+        ? new Date(content.date).toDateString()
+        : "N/A";
+
+    /* TAGS */
+    let tagsHTML="";
+    content.tags?.forEach(tag=>{
+      tagsHTML += `<span class="tag">${tag}</span>`;
+    });
+    document.getElementById("cTags").innerHTML = tagsHTML;
+
+    /* PDF */
+    if(content.pdf){
+      document.getElementById("pdfSection").style.display="block";
+
+      document.getElementById("pdfViewer").src =
+        `data:application/pdf;base64,${content.pdf}`;
+
+      document.getElementById("pdfDownload").href =
+        `data:application/pdf;base64,${content.pdf}`;
+    }
+
+    /* SHOW PAGE */
+    // document.getElementById("loader").style.display="none";
+    document.getElementById("content").style.display="block";
+
+  }catch(err){
+    console.error(err);
+    document.getElementById("loader").innerHTML="Failed to load content";
+  }
+}
+
+loadContentDetail();
+
+</script>
+
+</body>
+</html>

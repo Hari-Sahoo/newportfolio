@@ -1,5 +1,5 @@
 async function loadTimeline() {
-  const res = await fetch("http://localhost:5000/latest-activity");
+  const res = await fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/latest-activity");
   const data = await res.json();
 
   let output = "";
@@ -33,34 +33,24 @@ async function loadTimeline() {
       border = "border-danger";
     }
 
+    if (item.type === "skills") {
+      title = item.skillName;
+      description = item.skillDescription || "New skill added to portfolio";
+      badge = "Skills";
+      border = "border-warning";
+    }
+
     const date = new Date(item.time).toDateString();
 
     output += `
-      <div class="timeline-card ${border} mb-3 p-3">
-        <h5>
-          ${title}
-          <span class="badge bg-info ms-2">${badge}</span>
-        </h5>
-
-        <p>${description}</p>
-
-        <p>
-          <small class="text-muted">📅 ${date}</small>
-        </p>
-
-        <div>
-          <button 
-            class="btn btn-outline-primary btn-sm btn-circle"
-            onclick="editEvent('${item._id}', '${item.type}')">
-            ✏️
-          </button>
-
-          <button 
-            class="btn btn-outline-danger btn-sm btn-circle"
-            onclick="deleteEvent('${item._id}', '${item.type}')">
-            🗑️
-          </button>
+      <div class="timeline-card ${border} mb-2 px-3 py-2 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-info">${badge}</span>
+            <div>
+                <strong>${title}</strong>
+            </div>
         </div>
+        <small class="text-muted">📅 ${date}</small>
       </div>
     `;
   });
@@ -69,3 +59,54 @@ async function loadTimeline() {
 }
 
 loadTimeline();
+
+
+// Load Career Timeline
+
+async function loadCareer() {
+  try {
+    const res = await fetch(
+      "https://hari-sahoo.netlify.app/.netlify/functions/server/work"
+    );
+
+    const data = await res.json();
+
+    let output = "";
+
+    const formatDate = (dateString) => {
+      if (!dateString) return "Present";
+      const date = new Date(dateString);
+      // Ise aap "Dec 2025" ya "02/12/2025" mein badal sakte hain
+      return date.toLocaleDateString('en-GB', {
+          month: 'short',
+          year: 'numeric'
+      });
+     };
+
+    data.forEach(item => {
+      const displayDate = `${formatDate(item.startDate)} - ${formatDate(item.endDate)}`;
+      output += `
+         <div class="timeline-card border-primary mb-2 px-3 py-2 d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+              <span class="badge bg-secondary">Career</span>
+              <strong>${item.role}</strong>
+              <span class="text-muted">${item.companyName}</span>
+              <span class="text-muted">
+                ${item.description || ""}
+              </span>
+            </div>
+             <small class="text-muted mt-1 mt-md-0">
+              📅 ${displayDate}
+             </small>
+          </div>      
+      `;
+    });
+
+    document.getElementById("careertimeline").innerHTML = output;
+
+  } catch (err) {
+    console.error("Career Load Error:", err);
+  }
+}
+
+loadCareer();

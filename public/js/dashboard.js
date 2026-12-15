@@ -38,6 +38,7 @@ function getIcon(type) {
     case "project": return "fa-code";
     case "content": return "fa-pen";
     case "vlog": return "fa-video";
+    case "skills": return "fa-cogs";
     default: return "fa-clock";
   }
 }
@@ -46,29 +47,30 @@ function getText(item) {
   if (item.type === "project") return `Updated project: ${item.title || "Project"}`;
   if (item.type === "content") return `Published content: ${item.title || "Content"}`;
   if (item.type === "vlog") return `Uploaded vlog: ${item.title || "Vlog"}`;
+  if (item.type === "skills") return `Added skill: ${item.title || "Skills"}`;
   return "Activity updated";
 }
 
-fetch("http://localhost:5000/latest-activity")
+fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/latest-activity")
   .then(res => res.json())
   .then(data => {
     const container = document.getElementById("recentTimeline");
-    container.innerHTML = "";
-
+    
     if (!data || data.length === 0) {
       container.innerHTML = "<small class='text-muted'>No recent activity</small>";
       return;
     }
 
-    data.forEach(item => {
-      container.innerHTML += `
+    // .slice(0, 10) takes only the first 10 items from the array
+    const recentActivity = data.slice(0, 10);
+
+    container.innerHTML = recentActivity.map(item => `
         <div class="recent-item mb-2">
           <i class="fa ${getIcon(item.type)} text-purple me-2"></i>
           ${getText(item)}
           <small class="text-muted ms-2">${timeAgo(item.time)}</small>
         </div>
-      `;
-    });
+      `).join(""); // Joins the array into one clean string
   })
   .catch(err => {
     console.error("Timeline error:", err);
@@ -101,7 +103,7 @@ function timeAgo(date) {
 }
 
 function loadDashboardStats() {
-  fetch("http://localhost:5000/dashboard-counts")
+  fetch("https://hari-sahoo.netlify.app/.netlify/functions/server/dashboard-counts")
     .then(res => res.json())
     .then(data => {
 
